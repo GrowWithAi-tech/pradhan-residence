@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Elite Fitness Gym</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      overflow-x: hidden;
+      background: #0f172a;
+    }
+
+    /* 🌌 Animated Background */
+    body::before {
+      content: "";
+      position: fixed;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 30%, #22d3ee, transparent),
+                  radial-gradient(circle at 70% 70%, #a855f7, transparent);
+      animation: moveBg 10s linear infinite;
+      z-index: -1;
+      opacity: 0.2;
+    }
+
+    @keyframes moveBg {
+      0% { transform: translate(0,0); }
+      50% { transform: translate(-50px,-50px); }
+      100% { transform: translate(0,0); }
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      padding: 20px 40px;
+      background: rgba(0,0,0,0.6);
+      position: sticky;
+      top: 0;
+    }
+
+    header h2 {
+      color: #22d3ee;
+    }
+
+    header a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .hero img {
+      width: 250px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    h1, h2 {
+      background: linear-gradient(90deg, #22d3ee, #a855f7);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .btn {
+      padding: 14px 30px;
+      margin-top: 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      background: linear-gradient(45deg, #22d3ee, #a855f7);
+      color: white;
+      box-shadow: 0 5px 15px rgba(34,211,238,0.4);
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 60px 20px;
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      padding: 25px;
+      border-radius: 12px;
+      width: 260px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .counter-section {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .counter h2 {
+      font-size: 40px;
+      color: #22d3ee;
+    }
+
+    .testimonial {
+      text-align: center;
+      padding: 40px;
+      background: rgba(255,255,255,0.05);
+      margin: 40px;
+      border-radius: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #cbd5e1;
+    }
+
+    .whatsapp {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #22d3ee;
+      padding: 15px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>Elite Gym</h2>
+  <div>
+    <a href="#">Home</a>
+    <a href="#">Contact</a>
+  </div>
+</header>
+
+<section class="hero">
+  <!-- 🖼️ Premium Hero Image -->
+  <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e" alt="gym">
+
+  <h1>Transform Your Body 💪</h1>
+  <p>AI-powered gym experience in Bhubaneswar</p>
+
+  <button class="btn" onclick="join()">Join Now</button>
+</section>
+
+<!-- 🔥 COUNTERS -->
+<section class="counter-section">
+  <div class="counter">
+    <h2 id="c1">0</h2>
+    <p>Clients Joined</p>
+  </div>
+
+  <div class="counter">
+    <h2 id="c2">0</h2>
+    <p>Expert Trainers</p>
+  </div>
+
+  <div class="counter">
+    <h2 id="c3">0</h2>
+    <p>Success Rate %</p>
+  </div>
+</section>
+
+<section class="features">
+  <div class="card">
+    <h3>🤖 AI Chat Support</h3>
+    <p>Replies instantly 24/7</p>
+  </div>
+
+  <div class="card">
+    <h3>💪 Trainers</h3>
+    <p>Personalized fitness plans</p>
+  </div>
+
+  <div class="card">
+    <h3>📅 Booking</h3>
+    <p>Easy scheduling</p>
+  </div>
+</section>
+
+<div class="testimonial">
+  “Amazing gym! Loved the AI system.” ⭐⭐⭐⭐⭐
+</div>
+
+<footer>
+  © 2026 Elite Gym
+</footer>
+
+<div class="whatsapp" onclick="whatsapp()">💬</div>
+
+<script>
+function join() {
+  alert("🔥 We will contact you soon!");
+}
+
+function whatsapp() {
+  window.open("https://wa.me/918280965396");
+}
+
+/* 🔥 Counter Animation */
+function animate(id, end) {
+  let i = 0;
+  let interval = setInterval(() => {
+    if(i >= end) clearInterval(interval);
+    document.getElementById(id).innerText = i++;
+  }, 20);
+}
+
+animate("c1", 500);
+animate("c2", 20);
+animate("c3", 95);
+</script>
+
+<!-- CHATBOT -->
+<script src="//code.tidio.co/3e3xpydvmckxdka1la0mrwt6ttq4cbqo.js" async></script>
+
+</body>
+</html>
